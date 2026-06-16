@@ -1,0 +1,121 @@
+2026-06-15 15:53:00,419 [StartServices] [Init] Setting up Neo4j schema...
+2026-06-15 15:53:01,470 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:Student) REQUIRE (e.id) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_76ad2168 FOR (e:Student) REQUIRE (e.id) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (s:Student) REQUIRE s.id IS UNIQUE'
+2026-06-15 15:53:01,486 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:Email) REQUIRE (e.address) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_87ca11fe FOR (e:Email) REQUIRE (e.address) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:Email)   REQUIRE e.address IS UNIQUE'
+2026-06-15 15:53:01,500 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:Phone) REQUIRE (e.number) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_8beb4427 FOR (e:Phone) REQUIRE (e.number) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (p:Phone)   REQUIRE p.number IS UNIQUE'
+2026-06-15 15:53:01,518 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:IP) REQUIRE (e.address) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_41aff76b FOR (e:IP) REQUIRE (e.address) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (i:IP)      REQUIRE i.address IS UNIQUE'
+2026-06-15 15:53:01,536 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:Address) REQUIRE (e.value) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_4f5c97a FOR (e:Address) REQUIRE (e.value) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (a:Address) REQUIRE a.value IS UNIQUE'
+2026-06-15 15:53:01,548 [StartServices] Neo4j schema initialized
+2026-06-15 15:53:01,558 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:SSN) REQUIRE (e.value) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_e407dab3 FOR (e:SSN) REQUIRE (e.value) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (x:SSN)     REQUIRE x.value IS UNIQUE'
+2026-06-15 15:53:02,228 [StartServices] [Init] Found 2154 existing students in Neo4j
+2026-06-15 15:53:02,229 [StartServices] [Init] Running GDS + initial analysis on existing data...
+2026-06-15 15:53:02,231 [StartServices] [Init] Started thread: Consumer
+2026-06-15 15:53:02,233 [GDS-Scheduler] [GDS] Scheduler started — runs every 10 min
+2026-06-15 15:53:02,233 [StartServices] [Init] Started thread: GDS-Scheduler
+2026-06-15 15:53:02,234 [Agent-Scheduler] [Agent] Scheduler started — runs every 5 min
+2026-06-15 15:53:02,234 [StartServices] [Init] Started thread: Agent-Scheduler
+2026-06-15 15:53:02,520 [Consumer] [Consumer] Connecting to 127.0.0.1:9092 → safe.safe.students
+2026-06-15 15:53:02,521 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
+2026-06-15 15:53:02,523 [Consumer] Probing node bootstrap-0 broker version
+2026-06-15 15:53:02,523 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
+2026-06-15 15:53:02,679 [Consumer] Broker version identified as 2.6.0
+2026-06-15 15:53:02,679 [Consumer] Set configuration api_version=(2, 6, 0) to skip auto check_version requests on startup
+2026-06-15 15:53:02,681 [Consumer] Updating subscribed topics to: ('safe.safe.students',)
+2026-06-15 15:53:02,681 [Consumer] [Consumer] Kafka connected — streaming records into Neo4j...
+2026-06-15 15:53:02,712 [Consumer] Group coordinator for student-fraud-etl is BrokerMetadata(nodeId='coordinator-1001', host='localhost', port=9092, rack=None)
+2026-06-15 15:53:02,713 [Consumer] Discovered coordinator coordinator-1001 for group student-fraud-etl
+2026-06-15 15:53:02,713 [Consumer] Starting new heartbeat thread
+2026-06-15 15:53:02,715 [Consumer] Revoking previously assigned partitions set() for group student-fraud-etl
+2026-06-15 15:53:02,717 [Consumer] <BrokerConnection node_id=coordinator-1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2026-06-15 15:53:02,718 [Consumer] <BrokerConnection node_id=coordinator-1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2026-06-15 15:53:02,719 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
+2026-06-15 15:53:02,821 [Consumer] (Re-)joining group student-fraud-etl
+2026-06-15 15:53:02,822 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
+2026-06-15 15:53:02,823 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
+2026-06-15 15:53:05,888 [Consumer] Elected group leader -- performing partition assignments using range
+2026-06-15 15:53:05,890 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2026-06-15 15:53:05,892 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2026-06-15 15:53:05,892 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
+2026-06-15 15:53:05,953 [Consumer] Successfully joined group student-fraud-etl with generation 7
+2026-06-15 15:53:05,955 [Consumer] Updated partition assignment: [TopicPartition(topic='safe.safe.students', partition=0)]
+2026-06-15 15:53:05,957 [Consumer] Setting newly assigned partitions {TopicPartition(topic='safe.safe.students', partition=0)} for group student-fraud-etl
+2026-06-15 17:29:51,065 [MainThread] Shutting down...
+2026-06-15 17:29:51,159 [MainThread] API shutdown — stopping services...
+2026-06-16 15:40:45,377 [StartServices] [Init] Setting up Neo4j schema...
+2026-06-16 15:40:46,479 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:Student) REQUIRE (e.id) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_76ad2168 FOR (e:Student) REQUIRE (e.id) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (s:Student) REQUIRE s.id IS UNIQUE'
+2026-06-16 15:40:46,513 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:Email) REQUIRE (e.address) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_87ca11fe FOR (e:Email) REQUIRE (e.address) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:Email)   REQUIRE e.address IS UNIQUE'
+2026-06-16 15:40:46,539 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:Phone) REQUIRE (e.number) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_8beb4427 FOR (e:Phone) REQUIRE (e.number) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (p:Phone)   REQUIRE p.number IS UNIQUE'
+2026-06-16 15:40:46,566 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:IP) REQUIRE (e.address) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_41aff76b FOR (e:IP) REQUIRE (e.address) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (i:IP)      REQUIRE i.address IS UNIQUE'
+2026-06-16 15:40:46,592 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:Address) REQUIRE (e.value) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_4f5c97a FOR (e:Address) REQUIRE (e.value) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (a:Address) REQUIRE a.value IS UNIQUE'
+2026-06-16 15:40:46,614 [StartServices] Neo4j schema initialized
+2026-06-16 15:40:46,617 [StartServices] Received notification from DBMS server: <GqlStatusObject gql_status='00NA0', status_description="note: successful completion - index or constraint already exists. The command 'CREATE CONSTRAINT IF NOT EXISTS FOR (e:SSN) REQUIRE (e.value) IS UNIQUE' has no effect. The index or constraint specified by 'CONSTRAINT constraint_e407dab3 FOR (e:SSN) REQUIRE (e.value) IS UNIQUE' already exists.", position=None, raw_classification='SCHEMA', classification=<NotificationClassification.SCHEMA: 'SCHEMA'>, raw_severity='INFORMATION', severity=<NotificationSeverity.INFORMATION: 'INFORMATION'>, diagnostic_record={'_classification': 'SCHEMA', '_severity': 'INFORMATION', 'OPERATION': '', 'OPERATION_CODE': '0', 'CURRENT_SCHEMA': '/'}> for query: 'CREATE CONSTRAINT IF NOT EXISTS FOR (x:SSN)     REQUIRE x.value IS UNIQUE'
+2026-06-16 15:40:47,489 [StartServices] [Init] Found 2154 existing students in Neo4j
+2026-06-16 15:40:47,490 [StartServices] [Init] Running GDS + initial analysis on existing data...
+2026-06-16 15:40:47,492 [StartServices] [Init] Started thread: Consumer
+2026-06-16 15:40:47,493 [GDS-Scheduler] [GDS] Scheduler started — runs every 10 min
+2026-06-16 15:40:47,493 [StartServices] [Init] Started thread: GDS-Scheduler
+2026-06-16 15:40:47,493 [Agent-Scheduler] [Agent] Scheduler started — runs every 5 min
+2026-06-16 15:40:47,493 [StartServices] [Init] Started thread: Agent-Scheduler
+2026-06-16 15:40:48,034 [Consumer] [Consumer] Connecting to 127.0.0.1:9092 → safe.safe.students
+2026-06-16 15:40:48,036 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
+2026-06-16 15:40:48,037 [Consumer] Probing node bootstrap-0 broker version
+2026-06-16 15:40:48,037 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
+2026-06-16 15:40:48,146 [Consumer] Broker version identified as 2.6.0
+2026-06-16 15:40:48,146 [Consumer] Set configuration api_version=(2, 6, 0) to skip auto check_version requests on startup
+2026-06-16 15:40:48,146 [Consumer] Updating subscribed topics to: ('safe.safe.students',)
+2026-06-16 15:40:48,147 [Consumer] [Consumer] Kafka connected — streaming records into Neo4j...
+2026-06-16 15:40:48,151 [Consumer] Group coordinator for student-fraud-etl is BrokerMetadata(nodeId='coordinator-1001', host='localhost', port=9092, rack=None)
+2026-06-16 15:40:48,152 [Consumer] Discovered coordinator coordinator-1001 for group student-fraud-etl
+2026-06-16 15:40:48,152 [Consumer] Starting new heartbeat thread
+2026-06-16 15:40:48,154 [Consumer] Revoking previously assigned partitions set() for group student-fraud-etl
+2026-06-16 15:40:48,157 [Consumer] <BrokerConnection node_id=coordinator-1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2026-06-16 15:40:48,158 [Consumer] <BrokerConnection node_id=coordinator-1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2026-06-16 15:40:48,158 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
+2026-06-16 15:40:48,159 [Consumer] [Consumer] Connection error: Invalid file descriptor: -1 — retrying in 10s...
+2026-06-16 15:40:58,161 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to 127.0.0.1:9092 [('127.0.0.1', 9092) IPv4]
+2026-06-16 15:40:58,162 [Consumer] Probing node bootstrap-0 broker version
+2026-06-16 15:40:58,162 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
+2026-06-16 15:40:58,267 [Consumer] Broker version identified as 2.6.0
+2026-06-16 15:40:58,267 [Consumer] Set configuration api_version=(2, 6, 0) to skip auto check_version requests on startup
+2026-06-16 15:40:58,268 [Consumer] Updating subscribed topics to: ('safe.safe.students',)
+2026-06-16 15:40:58,268 [Consumer] [Consumer] Kafka connected — streaming records into Neo4j...
+2026-06-16 15:40:58,272 [Consumer] Group coordinator for student-fraud-etl is BrokerMetadata(nodeId='coordinator-1001', host='localhost', port=9092, rack=None)
+2026-06-16 15:40:58,272 [Consumer] Discovered coordinator coordinator-1001 for group student-fraud-etl
+2026-06-16 15:40:58,273 [Consumer] Starting new heartbeat thread
+2026-06-16 15:40:58,274 [Consumer] Revoking previously assigned partitions set() for group student-fraud-etl
+2026-06-16 15:40:58,277 [Consumer] <BrokerConnection node_id=coordinator-1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2026-06-16 15:40:58,277 [Consumer] <BrokerConnection node_id=coordinator-1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2026-06-16 15:40:58,278 [Consumer] <BrokerConnection node_id=bootstrap-0 host=127.0.0.1:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. 
+2026-06-16 15:40:58,379 [Consumer] (Re-)joining group student-fraud-etl
+2026-06-16 15:41:01,386 [Consumer] Elected group leader -- performing partition assignments using range
+2026-06-16 15:41:01,387 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2026-06-16 15:41:01,411 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2026-06-16 15:41:01,412 [Consumer] Successfully joined group student-fraud-etl with generation 9
+2026-06-16 15:41:01,412 [Consumer] Updated partition assignment: [TopicPartition(topic='safe.safe.students', partition=0)]
+2026-06-16 15:41:01,412 [Consumer] Setting newly assigned partitions {TopicPartition(topic='safe.safe.students', partition=0)} for group student-fraud-etl
+2026-06-16 16:46:18,883 [Consumer]   Upserted student 2781 (Vc+CxDkMoSptM9VJBsas4iKqE3DQlQnivcNxwHNvAE4=)
+2026-06-16 16:46:18,887 [Consumer] [Consumer] [2155] id=2781 name=Vc+CxDkMoSptM9VJBsas4iKqE3DQlQnivcNxwHNvAE4= fraud_rating=20.0 ring=1
+2026-06-16 16:51:08,650 [Consumer]   Upserted student 2 (UKDrH7HYmC/aa8V5BuIx2PmHdj3g4k9QVrnsUnFKCuI=)
+2026-06-16 16:51:08,651 [Consumer] [Consumer] [2156] id=2 name=UKDrH7HYmC/aa8V5BuIx2PmHdj3g4k9QVrnsUnFKCuI= fraud_rating=59 ring=1
+2026-06-16 17:26:56,080 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]> timed out after 30000 ms. Closing connection.
+2026-06-16 17:26:56,481 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connected> [IPv6 ('::1', 9092, 0, 0)]>: Closing connection. [Error 7] RequestTimedOutError: Request timed out after 30000 ms
+2026-06-16 17:26:56,515 [Consumer] Node 1001 connection failed -- refreshing metadata
+2026-06-16 17:26:56,671 [Consumer] Fetch to node 1001 failed: [Error 7] RequestTimedOutError: Request timed out after 30000 ms
+2026-06-16 17:26:56,688 [student-fraud-etl-heartbeat] Heartbeat session expired, marking coordinator dead
+2026-06-16 17:26:56,698 [student-fraud-etl-heartbeat] Marking the coordinator dead (node coordinator-1001) for group student-fraud-etl: Heartbeat session expired.
+2026-06-16 17:26:56,722 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: connecting to localhost:9092 [('127.0.0.1', 9092) IPv4]
+2026-06-16 17:26:57,186 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connecting> [IPv4 ('127.0.0.1', 9092)]>: Connection complete.
+2026-06-16 17:26:57,321 [Consumer] Group coordinator for student-fraud-etl is BrokerMetadata(nodeId='coordinator-1001', host='localhost', port=9092, rack=None)
+2026-06-16 17:26:57,326 [Consumer] Discovered coordinator coordinator-1001 for group student-fraud-etl
+2026-06-16 17:35:53,431 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connected> [IPv4 ('127.0.0.1', 9092)]> timed out after 30000 ms. Closing connection.
+2026-06-16 17:35:53,585 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connected> [IPv4 ('127.0.0.1', 9092)]>: Closing connection. [Error 7] RequestTimedOutError: Request timed out after 30000 ms
+2026-06-16 17:35:53,641 [Consumer] Node 1001 connection failed -- refreshing metadata
+2026-06-16 17:35:53,684 [Consumer] Fetch to node 1001 failed: [Error 7] RequestTimedOutError: Request timed out after 30000 ms
+2026-06-16 17:35:53,710 [student-fraud-etl-heartbeat] Heartbeat session expired, marking coordinator dead
+2026-06-16 17:35:53,718 [student-fraud-etl-heartbeat] Marking the coordinator dead (node coordinator-1001) for group student-fraud-etl: Heartbeat session expired.
+2026-06-16 17:35:53,795 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: connecting to localhost:9092 [('::1', 9092, 0, 0) IPv6]
+2026-06-16 17:35:53,881 [Consumer] <BrokerConnection node_id=1001 host=localhost:9092 <connecting> [IPv6 ('::1', 9092, 0, 0)]>: Connection complete.
+2026-06-16 17:35:54,042 [Consumer] Group coordinator for student-fraud-etl is BrokerMetadata(nodeId='coordinator-1001', host='localhost', port=9092, rack=None)
+2026-06-16 17:35:54,060 [Consumer] Discovered coordinator coordinator-1001 for group student-fraud-etl
+2026-06-16 17:41:39,043 [MainThread] Shutting down...
+2026-06-16 17:41:39,066 [MainThread] API shutdown — stopping services...
+2026-06-16 17:41:39,201 [MainThread] Stopping heartbeat thread

@@ -13,13 +13,11 @@ from agent.graph_queries import (
     get_student_connections,
     get_fraud_rings,
     get_shared_identity_stats,
-    get_recent_students,
 )
 from agent.prompts import (
     SYSTEM_PROMPT,
     FRAUD_ANALYSIS_PROMPT,
-    STUDENT_ANALYSIS_PROMPT,
-    NEW_STUDENT_PROMPT,
+    STUDENT_ANALYSIS_PROMPT
 )
 
 load_dotenv()

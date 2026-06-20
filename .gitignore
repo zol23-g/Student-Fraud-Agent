@@ -5,3 +5,5 @@ venv
 *.pyo
 *.pyd
 *.pdb
+fraud_agent.log
+fraud_alerts.log

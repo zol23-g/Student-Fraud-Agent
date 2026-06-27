@@ -1,14 +1,7 @@
-from neo4j import GraphDatabase
-import os
-from dotenv import load_dotenv
-
-load_dotenv()
-
-driver = GraphDatabase.driver(
-    os.getenv("NEO4J_URI"),
-    auth=(os.getenv("NEO4J_USER"), os.getenv("NEO4J_PASSWORD"))
-)
-
+from app.etl.neo4j_loader import driver
+from app.dependencies import coerce_id
+ 
+ 
 def get_high_risk_students(limit=20):
     with driver.session() as s:
         result = s.run("""
@@ -25,8 +18,10 @@ def get_high_risk_students(limit=20):
             LIMIT $limit
         """, limit=limit)
         return [dict(r) for r in result]
-
+ 
+ 
 def get_student_connections(student_id):
+    sid = coerce_id(student_id)
     with driver.session() as s:
         result = s.run("""
             MATCH (s:Student {id: $sid})
@@ -48,26 +43,26 @@ def get_student_connections(student_id):
               collect(DISTINCT {type:'ip',    id:other3.id, name:other3.name}) AS ip_matches,
               collect(DISTINCT {type:'ssn',   id:other4.id, name:other4.name}) AS ssn_matches,
               collect(DISTINCT {type:'addr',  id:other5.id, name:other5.name}) AS addr_matches
-        """, sid=student_id)
+        """, sid=sid)
         return [dict(r) for r in result]
-
+ 
+ 
 def get_fraud_rings():
     with driver.session() as s:
         result = s.run("""
             MATCH (s:Student)
             WHERE s.communityId IS NOT NULL
-            WITH s.communityId AS community, collect(s) AS members
-            WHERE size(members) > 1
-            AND any(m IN members WHERE m.graphFraudScore > 50)
-            RETURN community,
-                   size(members) AS size,
+            WITH s.communityId AS community, collect(s)[0..5] AS members, count(s) AS total
+            WHERE total > 1 AND any(m IN members WHERE m.graphFraudScore > 50)
+            RETURN community, total AS size,
                    [m IN members | {id:m.id, name:m.name, score:m.graphFraudScore}]
-                   AS students
-            ORDER BY size DESC
-            LIMIT 10
+                   AS sample_members
+            ORDER BY total DESC
+            LIMIT 5
         """)
         return [dict(r) for r in result]
-
+ 
+ 
 def get_shared_identity_stats():
     with driver.session() as s:
         result = s.run("""
@@ -92,3 +87,4 @@ def get_shared_identity_stats():
                    max(cnt) AS max_users_sharing
         """)
         return [dict(r) for r in result]
+ 

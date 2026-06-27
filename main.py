@@ -46,7 +46,7 @@ INITIAL_GDS_AFTER      = 30  # wait N records before first GDS run
 def run_consumer():
     import json
     from kafka import KafkaConsumer
-    from etl.neo4j_loader import upsert_student, run_gds
+    from app.etl.neo4j_loader import upsert_student, run_gds
 
     TOPIC  = os.getenv("KAFKA_TOPIC",  "safe.safe.students")
     BROKER = os.getenv("KAFKA_BROKER", "127.0.0.1:9092")
@@ -127,7 +127,7 @@ def run_consumer():
 
 # ── Thread 2: GDS Scheduler ───────────────────────────────────
 def run_gds_scheduler():
-    from etl.neo4j_loader import run_gds
+    from app.etl.neo4j_loader import run_gds
 
     log.info(f"[GDS] Scheduler started — runs every {GDS_INTERVAL_MINUTES} min")
 
@@ -159,8 +159,8 @@ def run_agent_scheduler():
 
 # ── Helpers ───────────────────────────────────────────────────
 def _run_gds_and_analyze():
-    from etl.neo4j_loader import run_gds
-    from agent.fraud_agent import analyze_all_fraud
+    from app.etl.neo4j_loader import run_gds
+    from app.agent.fraud_agent import analyze_all_fraud
 
     try:
         log.info("[GDS] Running graph algorithms (PageRank, Louvain, WCC)...")
@@ -174,7 +174,7 @@ def _run_gds_and_analyze():
 
 
 def _run_full_analysis():
-    from agent.fraud_agent import analyze_all_fraud
+    from app.agent.fraud_agent import analyze_all_fraud
 
     try:
         log.info("[Agent] Running full fraud landscape analysis...")
@@ -186,7 +186,7 @@ def _run_full_analysis():
 
 
 def _analyze_single(student_id):
-    from agent.fraud_agent import analyze_student
+    from app.agent.fraud_agent import analyze_student
 
     try:
         log.info(f"[Agent] Analyzing student {student_id}...")
@@ -225,7 +225,7 @@ signal.signal(signal.SIGTERM, _shutdown)
 # ----- FastAPI startup / shutdown events -----
 def start_services():
     """Start initialization and background threads (same behavior as __main__)."""
-    from etl.neo4j_loader import init_schema, driver
+    from app.etl.neo4j_loader import init_schema, driver
 
     print("\n" + "═" * 60)
     print("  Student Fraud Detection System")
@@ -297,7 +297,7 @@ def _root():
 
 # ── Entry point ───────────────────────────────────────────────
 if __name__ == "__main__":
-    from etl.neo4j_loader import init_schema
+    from app.etl.neo4j_loader import init_schema
 
     print("\n" + "═" * 60)
     print("  Student Fraud Detection System")
@@ -309,7 +309,7 @@ if __name__ == "__main__":
     init_schema()
 
     # Check if data already exists in Neo4j → run analysis immediately
-    from etl.neo4j_loader import driver
+    from app.etl.neo4j_loader import driver
     with driver.session() as s:
         result = s.run("MATCH (s:Student) RETURN count(s) AS cnt").single()
         existing = result["cnt"] if result else 0

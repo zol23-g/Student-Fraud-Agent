@@ -17,7 +17,7 @@ BATCH  = 100
 counter = 0
 
 def start():
-    from etl.neo4j_loader import init_schema, upsert_student, run_gds
+    from app.etl.neo4j_loader import init_schema, upsert_student, run_gds
     init_schema()
     def create_consumer():
         return KafkaConsumer(

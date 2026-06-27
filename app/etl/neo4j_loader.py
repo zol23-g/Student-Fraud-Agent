@@ -1,7 +1,7 @@
 from neo4j import GraphDatabase
 import os, logging
 from dotenv import load_dotenv
-from etl.decrypt import decrypt_field
+from app.etl.decrypt import decrypt_field
 load_dotenv()
 log = logging.getLogger(__name__)
 

@@ -6,6 +6,7 @@ Analyzes Neo4j graph data and produces actionable fraud suggestions.
 import os
 import json
 import logging
+from openai import OpenAI
 from groq import Groq
 from dotenv import load_dotenv
 from agent.graph_queries import (
@@ -17,7 +18,8 @@ from agent.graph_queries import (
 from agent.prompts import (
     SYSTEM_PROMPT,
     FRAUD_ANALYSIS_PROMPT,
-    STUDENT_ANALYSIS_PROMPT
+    STUDENT_ANALYSIS_PROMPT,
+    # NEW_STUDENT_PROMPT,
 )
 
 load_dotenv()
@@ -35,27 +37,27 @@ def _chat(user_message: str, temperature: float = 0.2) -> str:
             {"role": "user",   "content": user_message},
         ],
         temperature=temperature,
-        max_tokens=2048,
+        max_tokens=400,
     )
     return response.choices[0].message.content
 
 
 def analyze_all_fraud() -> str:
-    """Full fraud landscape analysis — called on startup and on schedule."""
-    high_risk    = get_high_risk_students(limit=25)
-    shared_stats = get_shared_identity_stats()
-    rings        = get_fraud_rings()
+    high_risk = get_high_risk_students(limit=10)
+    rings     = get_fraud_rings()
 
     if not high_risk:
-        return "No student data found in Neo4j yet. Waiting for ETL to load records."
+        return "No student data found in Neo4j yet."
 
-    prompt = FRAUD_ANALYSIS_PROMPT.format(
-        total_students=high_risk[0].get("total", "?") if high_risk else 0,
-        high_risk=json.dumps(high_risk,    indent=2, default=str),
-        shared_stats=json.dumps(shared_stats, indent=2, default=str),
-        rings=json.dumps(rings,         indent=2, default=str),
-    )
-    return _chat(prompt)
+    # Pass 1: high-risk students only
+    prompt1 = f"Top suspicious students (graph fraud scores):\n{json.dumps(high_risk, default=str)}\n\nList the top 5 most suspicious with brief reasons."
+    part1 = _chat(prompt1)
+
+    # Pass 2: fraud rings only
+    prompt2 = f"Detected fraud ring communities:\n{json.dumps(rings, default=str)}\n\nDescribe the likely scheme for each ring."
+    part2 = _chat(prompt2)
+
+    return f"## Top suspicious students\n{part1}\n\n## Fraud rings\n{part2}"
 
 
 def analyze_student(student_id) -> str:
@@ -71,19 +73,19 @@ def analyze_student(student_id) -> str:
     return _chat(prompt)
 
 
-def analyze_new_student(student_record: dict) -> str:
-    """
-    Instant analysis when a new/updated student arrives from Kafka.
-    Uses the raw record + graph connections for immediate assessment.
-    """
-    sid         = student_record.get("id") or student_record.get("record_id")
-    connections = get_student_connections(sid) if sid else []
+# def analyze_new_student(student_record: dict) -> str:
+#     """
+#     Instant analysis when a new/updated student arrives from Kafka.
+#     Uses the raw record + graph connections for immediate assessment.
+#     """
+#     sid         = student_record.get("id") or student_record.get("record_id")
+#     connections = get_student_connections(sid) if sid else []
 
-    prompt = NEW_STUDENT_PROMPT.format(
-        record=json.dumps(student_record, indent=2, default=str),
-        connections=json.dumps(connections, indent=2, default=str),
-    )
-    return _chat(prompt)
+#     prompt = NEW_STUDENT_PROMPT.format(
+#         record=json.dumps(student_record, indent=2, default=str),
+#         connections=json.dumps(connections, indent=2, default=str),
+#     )
+#     return _chat(prompt)
 
 
 def chat_with_agent(question: str, student_id=None) -> str:

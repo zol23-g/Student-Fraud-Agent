@@ -1,7 +1,7 @@
 from neo4j import GraphDatabase
 import os, logging
 from dotenv import load_dotenv
-
+from etl.decrypt import decrypt_field
 load_dotenv()
 log = logging.getLogger(__name__)
 
@@ -56,43 +56,58 @@ SET
 
 # ── Link shared identity nodes ────────────────────────────────
 LINK_EMAIL = """
-MERGE (e:Email {address: $email})
-WITH e
 MATCH (s:Student {id: $id})
+OPTIONAL MATCH (s)-[old:HAS_EMAIL]->(:Email)
+DELETE old
+WITH s
+MERGE (e:Email {address: $email})
 MERGE (s)-[:HAS_EMAIL]->(e)
 """
 
 LINK_PHONE = """
-MERGE (p:Phone {number: $phone})
-WITH p
 MATCH (s:Student {id: $id})
+OPTIONAL MATCH (s)-[old:HAS_PHONE]->(:Phone)
+DELETE old
+WITH s
+MERGE (p:Phone {number: $phone})
 MERGE (s)-[:HAS_PHONE]->(p)
 """
 
-LINK_IP = """
-MERGE (i:IP {address: $ip})
-SET i.vpn=$vpn, i.tor=$tor, i.proxy=$proxy,
-    i.city=$city, i.country=$country
-WITH i
-MATCH (s:Student {id: $id})
-MERGE (s)-[:USED_IP]->(i)
-"""
-
 LINK_ADDRESS = """
-MERGE (a:Address {value: $addr})
-WITH a
 MATCH (s:Student {id: $id})
+OPTIONAL MATCH (s)-[old:HAS_ADDRESS]->(:Address)
+DELETE old
+WITH s
+MERGE (a:Address {value: $addr})
 MERGE (s)-[:HAS_ADDRESS]->(a)
 """
 
 LINK_SSN = """
-MERGE (x:SSN {value: $ssn})
-WITH x
 MATCH (s:Student {id: $id})
+OPTIONAL MATCH (s)-[old:HAS_SSN]->(:SSN)
+DELETE old
+WITH s
+MERGE (x:SSN {value: $ssn})
 MERGE (s)-[:HAS_SSN]->(x)
 """
 
+LINK_IP = """
+MATCH (s:Student {id: $id})
+MERGE (i:IP {address: $ip})
+SET i.vpn=$vpn, i.tor=$tor, i.proxy=$proxy, i.city=$city, i.country=$country
+MERGE (s)-[r:USED_IP]->(i)
+SET r.last_seen = timestamp()
+"""
+
+ENCRYPTED_FIELDS = ["email_address", "phone_number", "full_name",
+                     "address_line_1", "zip_code", "date_of_birth", "ssn"]
+
+
 def upsert_student(record: dict):
+    key = os.getenv("ENCRYPTION_KEY")
+    for f in ENCRYPTED_FIELDS:
+        if record.get(f):
+            record[f] = decrypt_field(record[f], key, field_name=f)
     sid = record.get("id") or record.get("record_id")
     if not sid:
         return
